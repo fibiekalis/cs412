@@ -1,0 +1,20 @@
+<!-- project/templates/project/review_form.html -->
+ <!-- File: review_form.html 
+      Author: Fibie Kalis (fibie@bu.edu) 12/04/2026 
+      HTML form file to create a review -->
+
+{% extends 'project/base.html' %}
+
+{% block content %}
+
+<h2>Leave a Review for {{ venue.name }}</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+    
+    <input type="submit" value="Submit Review">
+</form>
+
+{% endblock %}

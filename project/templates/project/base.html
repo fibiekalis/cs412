@@ -1,0 +1,26 @@
+<!-- project/templates/project/base.html -->
+ <!-- File: base.html 
+      Author: Fibie Kalis (fibie@bu.edu) 12/04/2026 
+      HTML file for project home page -->
+
+{% load static %}
+
+<html>
+    <head>
+        <title>Queue Boston</title>
+    </head>
+
+    <body>
+        <h1>Queue Boston</h1>
+        <nav>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'neighborhoods' %}">Neighborhoods</a>
+            <a href="{% url 'venues' %}">All Venues</a>
+        </nav>
+
+        <hr>
+
+        {% block content %}
+        {% endblock %}
+    </body>
+</html>

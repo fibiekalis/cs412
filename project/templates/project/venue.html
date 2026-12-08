@@ -1,0 +1,57 @@
+<!-- project/templates/project/venue.html -->
+ <!-- File: venue.html 
+      Author: Fibie Kalis (fibie@bu.edu) 12/04/2026 
+      HTML file for displaying an individual venue and its details -->
+
+{% extends 'project/base.html' %}
+{% block content %}
+
+<h2>{{ venue.name }}</h2>
+<p>{{ venue.description }}</p>
+
+<p>Address: {{ venue.address }}</p>
+<p>Neighborhood: {{ venue.neighborhood.name }}</p>
+<p>Price range: {{ venue.price_range }}</p>
+
+<hr>
+
+<h3>Latest Crowd Reports</h3>
+
+{% for report in crowd_reports %}
+
+    <p>Crowd Level: {{ report.get_crowd_level_display }}</p>
+    <p>Line length: {{ report.get_line_length_display }}</p>
+    <p>Estimates wait time: {{ report.estimated_wait_mins }} minutes</p>
+    <p>Reported: {{ report.timestamp }}</p>
+    <p>By: {{ report.user.username }}</p>
+
+    <hr>
+{% empty %}
+    <p>No crowd reports available yet.</p>
+{% endfor %}
+
+<h3>Reviews</h3>
+
+{% for review in reviews %}
+    <p>Rating: {{ review.rating }}/5</p>
+    <p>{{ review.comment }}</p>
+    <p>By: {{ review.user.username }}</p>
+
+    <hr>
+
+    <h3>Share Your Experience!</h3>
+    <p>
+        <a href="{% url 'create_crowd_report' venue.pk %}">Submit a Crowd Report</a>
+    </p>
+
+    <p><a href="{% url 'create_review' venue.pk %}">Leave a Review</a></p>
+
+{% empty %}
+    <p>No reviews available yet.</p>
+{% endfor %}
+
+
+
+<p><a href="{% url 'venues' %}">Back to All Venues</a></p>
+
+{% endblock %}

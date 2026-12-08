@@ -1,0 +1,20 @@
+<!-- project/templates/project/crowd_report_form.html -->
+ <!-- File: crowd_report_form.html 
+      Author: Fibie Kalis (fibie@bu.edu) 12/05/2026 
+      HTML form file for project to create a crowd report -->
+
+{% extends 'project/base.html' %}
+
+{% block content %}
+
+<h2>Create a Crowd Report for {{ venue.name }}</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+    
+    <input type="submit" value="Submit Report">
+</form>
+
+{% endblock %}

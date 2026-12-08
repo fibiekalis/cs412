@@ -1,0 +1,33 @@
+<!-- project/templates/project/neighborhood.html -->
+ <!-- File: neighborhood.html 
+      Author: Fibie Kalis (fibie@bu.edu) 12/04/2026 
+      HTML file for displaying one neighborhood -->
+
+{% extends 'project/base.html' %}
+
+{% block content %}
+
+<h2>{{ neighborhood.name }}</h2>
+<p>{{ neighborhood.description }}</p>
+
+<h3>Explore venues in {{ neighborhood.name }}</h3>
+
+{% for venue in neighborhood.venue_set.all %}
+
+    <strong>
+        <a href="{% url 'venue' venue.pk %}">{{ venue.name }}</a>
+    </strong>
+
+    <p>{{ venue.address }}</p>
+    <p>Price: {{venue.price_range }}</p>
+
+    <hr>
+
+{% empty %}
+    <p>No venues in this neighborhood yet.</p>
+{% endfor %}
+
+<p><a href="{% url 'neighborhoods' %}">Back to All Neighborhoods</a></p>
+
+{% endblock %}
+

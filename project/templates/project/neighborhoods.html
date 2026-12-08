@@ -1,0 +1,28 @@
+<!-- project/templates/project/neighborhoods.html -->
+ <!-- File: neighborhoods.html 
+      Author: Fibie Kalis (fibie@bu.edu) 12/04/2026 
+      HTML file for displaying all neighborhoods -->
+
+{% extends 'project/base.html' %}
+
+{% block content %}
+
+<h2>Boston Neighborhoods</h2>
+<p>Explore nightlife near you</p>
+
+{% for neighborhood in neighborhoods %}
+
+    <h3>
+        <a href="{% url 'neighborhood' neighborhood.pk %}">{{ neighborhood.name }}</a>
+    </h3>
+
+    <p>{{ neighborhood.description }}</p>
+
+    <hr>
+
+{% empty %}
+
+    <p>No neighborhoods available.</p>
+
+{% endfor %}
+{% endblock %}

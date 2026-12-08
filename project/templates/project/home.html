@@ -1,0 +1,29 @@
+<!-- project/templates/project/home.html -->
+ <!-- File: home.html 
+      Author: Fibie Kalis (fibie@bu.edu) 12/04/2026 
+      HTML file for project home page -->
+
+{% extends 'project/base.html' %}
+
+{% block content %}
+
+<h2>Discover where to go tonight</h2>
+
+<p>
+   Looking for somewhere to go tonight?
+   Find out which bars are the busiest and which lines are the shortest with Queue Boston.
+</p>
+<p>
+    Browse different neighborhoods, check crowd levels, estimate wait times, 
+    and read reviews before heading out!
+</p>
+
+<h3>Explore Boston</h3>
+
+<p>
+    <a href="{% url 'neighborhoods' %}">Browse Neighborhoods</a>
+</p>
+<p>
+    <a href="{% url 'venues' %}">View All Venues</a>
+</p>
+{% endblock %}

@@ -1,0 +1,26 @@
+<!-- project/templates/project/venues.html -->
+ <!-- File: venues.html 
+      Author: Fibie Kalis (fibie@bu.edu) 12/04/2026 
+      HTML file for displaying all venues -->
+
+{% extends 'project/base.html' %}
+{% block content %}
+
+<h2>All Boston Venues</h2>
+<p>Discover nightlife in Boston.</p>
+
+{% for venue in venues %}
+
+    <h3><a href="{% url 'venue' venue.pk %}">{{ venue.name }}</a></h3>
+    <p>Neighborhood: {{ venue.neighborhood.name }}</p>
+    <p>Address: {{ venue.address }}</p>
+    <p>Price range: {{ venue.price_range }}</p>
+    <p>{{ venue.description }}</p>
+
+    <hr>
+{% empty %}
+    <p>No venues available at this moment.</p>
+
+{% endfor %}
+
+{% endblock %}
