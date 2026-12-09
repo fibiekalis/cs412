@@ -15,6 +15,69 @@
 
 <hr>
 
+<h3>Current Crowd Information</h3>
+
+{% if latest_report %}
+    <p>
+        <strong>Crowd Level:</strong>
+        {{ latest_report.get_crowd_level_display }}
+    </p>
+
+    <p>
+        <strong>Line Length:</strong>
+        {{ latest_report.get_line_length_display }}
+    </p>
+
+    <p>
+        <strong>Estimated Wait:</strong>
+        {{ latest_report.estimated_wait_mins }} minutes
+    </p>
+
+    <p>
+        <strong>Last Updated:</strong>
+        {{ latest_report.timestamp }}
+    </p>
+
+{% else %}
+    <p>No crowd reports have been submitted yet.</p>
+{% endif %}
+
+<hr>
+
+<h3>Venue Rating</h3>
+
+{% if total_reviews > 0 %}
+
+    <p>
+        <strong>Average Rating:</strong>
+        {{ average_rating|floatformat:1 }}/5
+    </p>
+
+    <p>
+        <strong>Total Reviews:</strong>
+        {{ total_reviews }}
+    </p>
+
+{% else %}
+    <p>This venue has not received any reviews yet.</p>
+{% endif %}
+
+<hr>
+
+{% if user.is_authenticated %}
+    <h3>Share Your Experience</h3>
+    <p>
+        <a href="{% url 'create_crowd_report' venue.pk %}">Submit a Crowd Report</a>
+    </p>
+
+    <p><a href="{% url 'create_review' venue.pk %}">Leave a Review</a></p>
+    
+{% else %}
+        <p><a href="{% url 'login' %}">Login</a> to submit crowd levels and write a review</p>
+{% endif %}
+
+<hr>
+
 <h3>Latest Crowd Reports</h3>
 
 {% for report in crowd_reports %}
@@ -24,6 +87,13 @@
     <p>Estimates wait time: {{ report.estimated_wait_mins }} minutes</p>
     <p>Reported: {{ report.timestamp }}</p>
     <p>By: {{ report.user.username }}</p>
+
+    {% if user.is_authenticated and report.user == user %}
+        <p>
+            <a href="{% url 'edit_crowd_report' report.pk %}">Edit</a> |
+            <a href="{% url 'delete_crowd_report' report.pk %}">Delete</a>
+        </p>
+    {% endif %}
 
     <hr>
 {% empty %}
@@ -37,20 +107,19 @@
     <p>{{ review.comment }}</p>
     <p>By: {{ review.user.username }}</p>
 
+    {% if user.is_authenticated and review.user == user %}
+        <p>
+            <a href="{% url 'edit_review' review.pk %}">Edit</a> |
+            <a href="{% url 'delete_review' review.pk %}">Delete</a>
+        </p>
+
+    {% endif %}
+
     <hr>
-
-    <h3>Share Your Experience!</h3>
-    <p>
-        <a href="{% url 'create_crowd_report' venue.pk %}">Submit a Crowd Report</a>
-    </p>
-
-    <p><a href="{% url 'create_review' venue.pk %}">Leave a Review</a></p>
 
 {% empty %}
     <p>No reviews available yet.</p>
 {% endfor %}
-
-
 
 <p><a href="{% url 'venues' %}">Back to All Venues</a></p>
 

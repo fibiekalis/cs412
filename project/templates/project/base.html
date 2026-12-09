@@ -16,6 +16,15 @@
             <a href="{% url 'home' %}">Home</a>
             <a href="{% url 'neighborhoods' %}">Neighborhoods</a>
             <a href="{% url 'venues' %}">All Venues</a>
+            
+            {% if user.is_authenticated %}
+                <form method="POST" action="{% url 'project_logout' %}">
+                    {% csrf_token %}
+                    <button type="submit">Logout</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+            {% endif %}
         </nav>
 
         <hr>

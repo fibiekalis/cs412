@@ -36,6 +36,21 @@ class Venue(models.Model):
         Neighborhood, on_delete=models.CASCADE
     )
 
+    # Coordinates to store the geographic location of each venue
+    latitude = models.DecimalField(
+        max_digits=9,
+        decimal_places=6,
+        null=True,
+        blank=True
+    )
+
+    longitude = models.DecimalField(
+        max_digits=9,
+        decimal_places=6,
+        null=True,
+        blank=True
+    )
+
     def __str__(self):
         '''Return venue name.'''
         return self.name

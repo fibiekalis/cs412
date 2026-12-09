@@ -1,0 +1,23 @@
+<!-- project/templates/project/crowd_report_confirm_delete.html -->
+ <!-- File: crowd_report_confirm_delete.html 
+      Author: Fibie Kalis (fibie@bu.edu) 12/05/2026 
+      HTML file to display page for deleting a crowd report -->
+
+{% extends 'project/base.html' %}
+
+{% block content %}
+
+<h2>Delete Crowd Report</h2>
+<p>Are you sure you want to delete this crowd report?</p>
+
+<p>{{ object.venue.name }} - {{ object.get_crowd_level_display }}</p>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <input type="submit" value="Yes, delete">
+</form>
+
+<p><a href="{% url 'venue' object.venue.pk %}">Cancel</a></p>
+
+{% endblock %}

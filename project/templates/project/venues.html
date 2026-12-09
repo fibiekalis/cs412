@@ -4,22 +4,72 @@
       HTML file for displaying all venues -->
 
 {% extends 'project/base.html' %}
+
 {% block content %}
 
-<h2>All Boston Venues</h2>
-<p>Discover nightlife in Boston.</p>
+<h2>Explore Boston Venues</h2>
+<p>Discover a place for your night out.</p>
+
+<!-- Search feature and filters -->
+ <form method="GET">
+    <!-- Search by venue name -->
+    <p>
+        <label for="search">Search by venue name:</label>
+        <input type="text" name="search" id="search" placeholder="Search venues..." value="{{ search_query }}">
+    </p>
+
+    <!-- Neighborhood dropdown filter -->
+    <p>
+        <label for="neighborhood">Neighborhood:</label>
+        <select name="neighborhood" id="neighborhood">
+            <option value="">All Neighborhoods</option>
+
+            {% for neighborhood in neighborhoods %}
+                <option value="{{ neighborhood.id }}"
+                    {% if selected_neighborhood == neighborhood.id|stringformat:"s" %} 
+                        selected
+                    {% endif %}>
+                    {{ neighborhood.name }}
+                </option>
+            {% endfor %}
+        </select>
+    </p>
+
+    <!-- Price range dropdown filter -->
+    <p>
+        <label for="price">Price Range:</label>
+        <select name="price" id="price">
+            <option value="">All Prices</option>
+            <option value="$" {% if selected_price == "$" %}selected{% endif %}>$</option>
+            <option value="$$" {% if selected_price == "$$" %}selected{% endif %}>$$</option>
+            <option value="$$$" {% if selected_price == "$$$" %}selected{% endif %}>$$$</option>
+        </select>
+    </p>
+
+    <button type="submit">Search</button>
+    <a href="{% url 'venues' %}">Clear Filters</a>
+
+ </form>
+
+ <hr>
+
+<!-- Venue results -->
+ <h3>Venues</h3>
 
 {% for venue in venues %}
 
     <h3><a href="{% url 'venue' venue.pk %}">{{ venue.name }}</a></h3>
+
     <p>Neighborhood: {{ venue.neighborhood.name }}</p>
     <p>Address: {{ venue.address }}</p>
     <p>Price range: {{ venue.price_range }}</p>
     <p>{{ venue.description }}</p>
 
     <hr>
+
 {% empty %}
-    <p>No venues available at this moment.</p>
+
+    <p>No venues meet your requirements at this moment.</p>
 
 {% endfor %}
 
