@@ -240,7 +240,7 @@ class ProjectLoginView(LoginView):
     template_name = 'project/login.html'
 
     def get_default_redirect_url(self):
-        return '/project/'
+        return reverse('home')
     
 
 def venue_map(request):
