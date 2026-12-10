@@ -243,6 +243,20 @@ class ProjectLoginView(LoginView):
         return '/project/'
     
 
+def venue_map(request):
+    '''Displays a map that shows all the venues using the saved coordinates.'''
+
+    venues = Venue.objects.exclude(
+        latitude__isnull=True
+    ).exclude(
+        longitude__isnull=True
+    ).select_related('neighborhood')
+
+    context = {'venues': venues}
+
+    return render(request, 'project/map.html', context)
+    
+
 
 
 

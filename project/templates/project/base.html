@@ -5,31 +5,63 @@
 
 {% load static %}
 
-<html>
+<!DOCTYPE html>
+<html lang="en">
     <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
         <title>Queue Boston</title>
+
+        <!-- Main stylesheet -->
+        <link rel="stylesheet" href="{% static 'project/styles.css' %}">
+
+        <!-- Import DM Sans font -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     </head>
 
     <body>
-        <h1>Queue Boston</h1>
-        <nav>
-            <a href="{% url 'home' %}">Home</a>
-            <a href="{% url 'neighborhoods' %}">Neighborhoods</a>
-            <a href="{% url 'venues' %}">All Venues</a>
-            
-            {% if user.is_authenticated %}
-                <form method="POST" action="{% url 'project_logout' %}">
-                    {% csrf_token %}
-                    <button type="submit">Logout</button>
-                </form>
-            {% else %}
-                <a href="{% url 'login' %}">Login</a>
-            {% endif %}
-        </nav>
 
-        <hr>
+        <!-- Website header and navigation -->
+        <header class="site-header">
 
-        {% block content %}
-        {% endblock %}
+            <a href="{% url 'home' %}" class="site-logo">
+                <span class="logo-main">in the queue</span>
+                <span class="logo-star">✳</span>
+                <span class="logo-subtitle">BOSTON NIGHTLIFE</span>
+            </a>
+
+            <nav class="site-nav">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'neighborhoods' %}">Neighborhoods</a>
+                <a href="{% url 'venues' %}">Explore Venues</a>
+                <a href="{% url 'venue_map' %}">Map</a>
+
+                {% if user.is_authenticated %}
+                    <form method="POST" action="{% url 'project_logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="nav-button">Logout</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}">Login</a>
+                {% endif %}
+            </nav>
+
+        </header>
+
+        <!-- Main page content -->
+        <main class="main-content">
+
+            {% block content %}
+            {% endblock %}
+
+        </main>
+
+        <footer class="site-footer">
+            <p>✳ QUEUE BOSTON · Your night starts here.</p>
+        </footer>
+
     </body>
 </html>

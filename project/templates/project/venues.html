@@ -7,70 +7,126 @@
 
 {% block content %}
 
-<h2>Explore Boston Venues</h2>
-<p>Discover a place for your night out.</p>
+<div class="venues-heading">
+    <h2>Explore Boston Venues</h2>
+    <p>Discover a place for your next night out.</p>
+</div>
 
 <!-- Search feature and filters -->
- <form method="GET">
-    <!-- Search by venue name -->
-    <p>
-        <label for="search">Search by venue name:</label>
-        <input type="text" name="search" id="search" placeholder="Search venues..." value="{{ search_query }}">
-    </p>
+<div class="venue-filter-panel">
+    <form method="GET" class="venue-filter-form">
 
-    <!-- Neighborhood dropdown filter -->
-    <p>
-        <label for="neighborhood">Neighborhood:</label>
-        <select name="neighborhood" id="neighborhood">
-            <option value="">All Neighborhoods</option>
+        <!-- Search by venue name -->
+        <div class="filter-search">
+            <label for="search">Search venues</label>
+            <input type="text"
+                   name="search"
+                   id="search"
+                   placeholder="Search venues..."
+                   value="{{ search_query }}">
+        </div>
 
-            {% for neighborhood in neighborhoods %}
-                <option value="{{ neighborhood.id }}"
-                    {% if selected_neighborhood == neighborhood.id|stringformat:"s" %} 
-                        selected
-                    {% endif %}>
-                    {{ neighborhood.name }}
-                </option>
-            {% endfor %}
-        </select>
-    </p>
+        <!-- Neighborhood dropdown filter -->
+        <div class="filter-option">
+            <label for="neighborhood">Neighborhood</label>
+            <select name="neighborhood" id="neighborhood">
+                <option value="">All Neighborhoods</option>
 
-    <!-- Price range dropdown filter -->
-    <p>
-        <label for="price">Price Range:</label>
-        <select name="price" id="price">
-            <option value="">All Prices</option>
-            <option value="$" {% if selected_price == "$" %}selected{% endif %}>$</option>
-            <option value="$$" {% if selected_price == "$$" %}selected{% endif %}>$$</option>
-            <option value="$$$" {% if selected_price == "$$$" %}selected{% endif %}>$$$</option>
-        </select>
-    </p>
+                {% for neighborhood in neighborhoods %}
+                    <option value="{{ neighborhood.id }}"
+                        {% if selected_neighborhood == neighborhood.id|stringformat:"s" %}
+                            selected
+                        {% endif %}>
+                        {{ neighborhood.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
 
-    <button type="submit">Search</button>
-    <a href="{% url 'venues' %}">Clear Filters</a>
+        <!-- Price range dropdown filter -->
+        <div class="filter-option">
+            <label for="price">Price Range</label>
+            <select name="price" id="price">
+                <option value="">All Prices</option>
+                <option value="$" {% if selected_price == "$" %}selected{% endif %}>$</option>
+                <option value="$$" {% if selected_price == "$$" %}selected{% endif %}>$$</option>
+                <option value="$$$" {% if selected_price == "$$$" %}selected{% endif %}>$$$</option>
+            </select>
+        </div>
 
- </form>
+        <div class="filter-buttons">
+            <button type="submit" class="filter-button">Search</button>
+            <a href="{% url 'venues' %}" class="clear-filter">Clear Filters</a>
+        </div>
 
- <hr>
+    </form>
+</div>
 
 <!-- Venue results -->
- <h3>Venues</h3>
+<div class="venue-results-heading">
+    <h3>All Venues</h3>
+    <p>Find your next favorite spot in Boston.</p>
+</div>
 
-{% for venue in venues %}
+<div class="neighborhood-venue-grid">
 
-    <h3><a href="{% url 'venue' venue.pk %}">{{ venue.name }}</a></h3>
+    {% for venue in venues %}
 
-    <p>Neighborhood: {{ venue.neighborhood.name }}</p>
-    <p>Address: {{ venue.address }}</p>
-    <p>Price range: {{ venue.price_range }}</p>
-    <p>{{ venue.description }}</p>
+        <div class="neighborhood-venue-card">
 
-    <hr>
+            <!-- Venue image -->
+            <a href="{% url 'venue' venue.pk %}" class="neighborhood-venue-image">
+                {% if venue.image %}
+                    <img src="{{ venue.image.url }}" alt="{{ venue.name }}">
+                {% else %}
+                    <div class="venue-image-placeholder">
+                        <span>✳</span>
+                    </div>
+                {% endif %}
+            </a>
 
-{% empty %}
+            <div class="neighborhood-venue-content">
 
-    <p>No venues meet your requirements at this moment.</p>
+                <div class="venue-card-top">
+                    <span class="neighborhood-label">
+                        {{ venue.neighborhood.name }}
+                    </span>
 
-{% endfor %}
+                    <span class="venue-price">
+                        {{ venue.price_range }}
+                    </span>
+                </div>
+
+                <h3>
+                    <a href="{% url 'venue' venue.pk %}">
+                        {{ venue.name }}
+                    </a>
+                </h3>
+
+                <p class="venue-address">{{ venue.address }}</p>
+
+                <p class="venue-description">
+                    {{ venue.description|truncatewords:18 }}
+                </p>
+
+                <a href="{% url 'venue' venue.pk %}" class="venue-card-link">
+                    Explore venue <span>→</span>
+                </a>
+
+            </div>
+        </div>
+
+    {% empty %}
+
+        <div class="no-venues">
+            <span>✳</span>
+            <h3>No venues found</h3>
+            <p>Try changing your search or filters to discover more places.</p>
+            <a href="{% url 'venues' %}" class="filter-button">View all venues</a>
+        </div>
+
+    {% endfor %}
+
+</div>
 
 {% endblock %}

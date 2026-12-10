@@ -7,23 +7,49 @@
 
 {% block content %}
 
-<h2>Discover where to go tonight</h2>
+<section class="home-hero">
+    <h1>Where are we going tonight?</h1>
+    <p>
+        Discover Boston's nightlife, explore neighborhoods, and find out how busy your favorite spots are.
+    </p>
 
-<p>
-   Looking for somewhere to go tonight?
-   Find out which bars are the busiest and which lines are the shortest with Queue Boston.
-</p>
-<p>
-    Browse different neighborhoods, check crowd levels, estimate wait times, 
-    and read reviews before heading out!
-</p>
+    <a href="{% url 'venues' %}" class="button">
+        Explore venues
+    </a>
+</section>
 
-<h3>Explore Boston</h3>
+<section class="search-panel">
+    <h2>Find your next spot</h2>
 
-<p>
-    <a href="{% url 'neighborhoods' %}">Browse Neighborhoods</a>
-</p>
-<p>
-    <a href="{% url 'venues' %}">View All Venues</a>
-</p>
+    <form method="GET" action="{% url 'venues' %}">
+        <input
+            type="text"
+            name="search"
+            placeholder="Search for a venue...">
+        <button type="submit">Search</button>
+    </form>
+</section>
+
+<section>
+    <div class="page-heading">
+        <h2>Explore Boston</h2>
+        <p>Find out what's in your neighborhood.</p>
+    </div>
+
+    <div class="neighborhood-grid">
+        {% for neighborhood in neighborhoods %}
+            <div class="neighborhood-card">
+                <div class="neighborhood-card-content">
+                    <h3>
+                        <a href="{% url 'neighborhood' neighborhood.pk %}">
+                            {{ neighborhood.name }}
+                        </a>
+                    </h3>
+                    <p>{{ neighborhood.description }}</p>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
 {% endblock %}

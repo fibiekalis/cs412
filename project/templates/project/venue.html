@@ -6,121 +6,291 @@
 {% extends 'project/base.html' %}
 {% block content %}
 
-<h2>{{ venue.name }}</h2>
-<p>{{ venue.description }}</p>
+<div class="venue-detail-header">
+    <p class="eyebrow">{{ venue.neighborhood.name }} · {{ venue.price_range }}</p>
 
-<p>Address: {{ venue.address }}</p>
-<p>Neighborhood: {{ venue.neighborhood.name }}</p>
-<p>Price range: {{ venue.price_range }}</p>
+    <h1>{{ venue.name }}</h1>
 
-<hr>
+    <p class="venue-description">{{ venue.description }}</p>
 
-<h3>Current Crowd Information</h3>
+    <p class="venue-address">{{ venue.address }}</p>
+</div>
 
-{% if latest_report %}
-    <p>
-        <strong>Crowd Level:</strong>
-        {{ latest_report.get_crowd_level_display }}
-    </p>
 
-    <p>
-        <strong>Line Length:</strong>
-        {{ latest_report.get_line_length_display }}
-    </p>
+<!-- Current crowd and rating summaries -->
+<div class="venue-summary-grid">
 
-    <p>
-        <strong>Estimated Wait:</strong>
-        {{ latest_report.estimated_wait_mins }} minutes
-    </p>
+    <div class="summary-card crowd-summary-card">
+        <p class="summary-label">CURRENT CROWD</p>
 
-    <p>
-        <strong>Last Updated:</strong>
-        {{ latest_report.timestamp }}
-    </p>
+        {% if latest_report %}
+            <h2>{{ latest_report.get_crowd_level_display }}</h2>
 
-{% else %}
-    <p>No crowd reports have been submitted yet.</p>
-{% endif %}
+            <p>Line: {{ latest_report.get_line_length_display }}</p>
 
-<hr>
+            <p>Estimated wait: {{ latest_report.estimated_wait_mins }} minutes</p>
 
-<h3>Venue Rating</h3>
+            <p class="summary-timestamp">
+                Updated {{ latest_report.timestamp }}
+            </p>
+        {% else %}
+            <h2>No reports yet</h2>
+            <p>Be the first to share how busy it is!</p>
+        {% endif %}
+    </div>
 
-{% if total_reviews > 0 %}
 
-    <p>
-        <strong>Average Rating:</strong>
-        {{ average_rating|floatformat:1 }}/5
-    </p>
+    <div class="summary-card rating-summary-card">
+        <p class="summary-label">VENUE RATING</p>
 
-    <p>
-        <strong>Total Reviews:</strong>
-        {{ total_reviews }}
-    </p>
+        {% if total_reviews > 0 %}
+            <h2>{{ average_rating|floatformat:1 }}<span>/5</span></h2>
 
-{% else %}
-    <p>This venue has not received any reviews yet.</p>
-{% endif %}
+            <p class="rating-stars">★★★★★</p>
 
-<hr>
+            <p>{{ total_reviews }} reviews</p>
+        {% else %}
+            <h2>New spot!</h2>
+            <p>This venue has not received any reviews yet.</p>
+        {% endif %}
+    </div>
 
-{% if user.is_authenticated %}
-    <h3>Share Your Experience</h3>
-    <p>
-        <a href="{% url 'create_crowd_report' venue.pk %}">Submit a Crowd Report</a>
-    </p>
+</div>
 
-    <p><a href="{% url 'create_review' venue.pk %}">Leave a Review</a></p>
-    
-{% else %}
-        <p><a href="{% url 'login' %}">Login</a> to submit crowd levels and write a review</p>
-{% endif %}
 
-<hr>
+<!-- Share your experience -->
+<div class="share-experience">
 
-<h3>Latest Crowd Reports</h3>
+    <div>
+        <h2>Been here recently?</h2>
+        <p>Help others decide where to go tonight.</p>
+    </div>
 
-{% for report in crowd_reports %}
+    {% if user.is_authenticated %}
+        <div class="share-buttons">
+            <a class="button" href="{% url 'create_crowd_report' venue.pk %}">
+                + Crowd Report
+            </a>
 
-    <p>Crowd Level: {{ report.get_crowd_level_display }}</p>
-    <p>Line length: {{ report.get_line_length_display }}</p>
-    <p>Estimates wait time: {{ report.estimated_wait_mins }} minutes</p>
-    <p>Reported: {{ report.timestamp }}</p>
-    <p>By: {{ report.user.username }}</p>
-
-    {% if user.is_authenticated and report.user == user %}
+            <a class="button button-secondary" href="{% url 'create_review' venue.pk %}">
+                + Write a Review
+            </a>
+        </div>
+    {% else %}
         <p>
-            <a href="{% url 'edit_crowd_report' report.pk %}">Edit</a> |
-            <a href="{% url 'delete_crowd_report' report.pk %}">Delete</a>
+            <a href="{% url 'login' %}">Login</a> to submit crowd reports and reviews.
         </p>
     {% endif %}
 
-    <hr>
-{% empty %}
-    <p>No crowd reports available yet.</p>
-{% endfor %}
+</div>
 
-<h3>Reviews</h3>
 
-{% for review in reviews %}
-    <p>Rating: {{ review.rating }}/5</p>
-    <p>{{ review.comment }}</p>
-    <p>By: {{ review.user.username }}</p>
+<!-- Crowd report feed -->
+<section class="feed-section">
 
-    {% if user.is_authenticated and review.user == user %}
-        <p>
-            <a href="{% url 'edit_review' review.pk %}">Edit</a> |
-            <a href="{% url 'delete_review' review.pk %}">Delete</a>
-        </p>
+    <div class="feed-heading">
+        <div>
+            <p class="eyebrow">LIVE UPDATES</p>
+            <h2>Crowd Reports</h2>
+        </div>
 
-    {% endif %}
+        <span class="feed-count">{{ crowd_reports|length }} posts</span>
+    </div>
 
-    <hr>
 
-{% empty %}
-    <p>No reviews available yet.</p>
-{% endfor %}
+    <div class="social-feed">
 
-<p><a href="{% url 'venues' %}">Back to All Venues</a></p>
+        {% for report in crowd_reports %}
+
+            <article class="feed-post crowd-post">
+
+                <!-- Post header -->
+                <div class="post-header">
+
+                    <div class="post-user">
+                        <div class="user-avatar crowd-avatar">
+                            {{ report.user.username|slice:":1"|upper }}
+                        </div>
+
+                        <div>
+                            <strong>{{ report.user.username }}</strong>
+                            <p>{{ report.timestamp }}</p>
+                        </div>
+                    </div>
+
+                    <span class="post-type-label">CROWD UPDATE</span>
+
+                </div>
+
+                <!-- Post content -->
+                <div class="post-content">
+
+                    <div class="crowd-level-row">
+                        <span class="crowd-level-label">Crowd level</span>
+
+                        <span class="crowd-level-badge">
+                            {{ report.get_crowd_level_display }}
+                        </span>
+                    </div>
+
+                    <div class="report-stats">
+
+                        <div class="report-stat">
+                            <span class="stat-icon">👥</span>
+                            <div>
+                                <small>Line length</small>
+                                <strong>{{ report.get_line_length_display }}</strong>
+                            </div>
+                        </div>
+
+                        <div class="report-stat">
+                            <span class="stat-icon">⏱</span>
+                            <div>
+                                <small>Estimated wait</small>
+                                <strong>{{ report.estimated_wait_mins }} minutes</strong>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    {% if report.comments %}
+                        <p class="post-comment">{{ report.comments }}</p>
+                    {% endif %}
+
+                    {% if report.image %}
+                        <img src="{{ report.image.url }}"
+                            alt="Crowd report for {{ venue.name }}"
+                            class="report-image">
+                    {% endif %}
+
+                </div>
+
+
+                <!-- Post actions -->
+                {% if user.is_authenticated and report.user == user %}
+                    <div class="post-actions">
+                        <span>Your post</span>
+
+                        <div>
+                            <a href="{% url 'edit_crowd_report' report.pk %}">Edit</a>
+                            <a href="{% url 'delete_crowd_report' report.pk %}">Delete</a>
+                        </div>
+                    </div>
+                {% endif %}
+
+            </article>
+
+        {% empty %}
+
+            <div class="empty-feed">
+                <span>✳</span>
+                <h3>No crowd reports yet</h3>
+                <p>Be the first to let everyone know how busy this venue is!</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- Reviews feed -->
+<section class="feed-section">
+
+    <div class="feed-heading">
+        <div>
+            <p class="eyebrow">COMMUNITY REVIEWS</p>
+            <h2>What People Are Saying</h2>
+        </div>
+
+        <span class="feed-count">{{ reviews|length }} posts</span>
+    </div>
+
+
+    <div class="social-feed">
+
+        {% for review in reviews %}
+
+            <article class="feed-post review-post">
+
+                <!-- Post header -->
+                <div class="post-header">
+
+                    <div class="post-user">
+                        <div class="user-avatar review-avatar">
+                            {{ review.user.username|slice:":1"|upper }}
+                        </div>
+
+                        <div>
+                            <strong>{{ review.user.username }}</strong>
+                            <p>{{ review.timestamp }}</p>
+                        </div>
+                    </div>
+
+                    <span class="post-type-label">REVIEW</span>
+
+                </div>
+
+
+                <!-- Review content -->
+                <div class="post-content">
+
+                    <div class="review-rating">
+                        <span class="rating-number">{{ review.rating }}/5</span>
+
+                        <span class="rating-stars">
+                            {% if review.rating >= 1 %}★{% else %}☆{% endif %}
+                            {% if review.rating >= 2 %}★{% else %}☆{% endif %}
+                            {% if review.rating >= 3 %}★{% else %}☆{% endif %}
+                            {% if review.rating >= 4 %}★{% else %}☆{% endif %}
+                            {% if review.rating >= 5 %}★{% else %}☆{% endif %}
+                        </span>
+                    </div>
+
+                    <p class="review-comment">{{ review.comment }}</p>
+
+                    {% if review.visit_date %}
+                        <p class="visit-date">
+                            Visited: {{ review.visit_date }}
+                        </p>
+                    {% endif %}
+
+                </div>
+
+
+                <!-- Post actions -->
+                {% if user.is_authenticated and review.user == user %}
+                    <div class="post-actions">
+                        <span>Your post</span>
+
+                        <div>
+                            <a href="{% url 'edit_review' review.pk %}">Edit</a>
+                            <a href="{% url 'delete_review' review.pk %}">Delete</a>
+                        </div>
+                    </div>
+                {% endif %}
+
+            </article>
+
+        {% empty %}
+
+            <div class="empty-feed">
+                <span>✳</span>
+                <h3>No reviews yet</h3>
+                <p>Have you been here? Share your experience with everyone!</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- Back to venues -->
+<div class="back-link">
+    <a href="{% url 'venues' %}">← Back to all venues</a>
+</div>
 
 {% endblock %}

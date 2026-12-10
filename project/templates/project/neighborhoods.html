@@ -7,22 +7,29 @@
 
 {% block content %}
 
-<h2>Boston Neighborhoods</h2>
-<p>Explore nightlife near you</p>
+<div>
+    <h2>Boston Neighborhoods</h2>
+    <p>Explore nightlife near you</p>
+</div>
 
-{% for neighborhood in neighborhoods %}
+<div class="neighborhood-grid">
+    {% for neighborhood in neighborhoods %}
+        <div class="neighborhood-card">
 
-    <h3>
-        <a href="{% url 'neighborhood' neighborhood.pk %}">{{ neighborhood.name }}</a>
-    </h3>
+            <h3><a href="{% url 'neighborhood' neighborhood.pk %}">
+                {{ neighborhood.name }}
+            </a></h3>
 
-    <p>{{ neighborhood.description }}</p>
+            <p>{{ neighborhood.description }}</p>
 
-    <hr>
+            <a href="{% url 'neighborhood' neighborhood.pk %}">
+                Explore neighborhoods →
+            </a>
+        </div>
+    {% empty %}
+        <p>No neighborhoods have been added yet.</p>
+    {% endfor %}
 
-{% empty %}
+</div>
 
-    <p>No neighborhoods available.</p>
-
-{% endfor %}
 {% endblock %}

@@ -26,4 +26,6 @@ urlpatterns = [
 
     path('reviews/<int:pk>/edit/', views.UpdateReviewView.as_view(), name='edit_review'),
     path('reviews/<int:pk>/delete/', views.DeleteReviewView.as_view(), name='delete_review'),
+
+    path('map/', views.venue_map, name='venue_map'),
 ]

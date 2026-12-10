@@ -7,27 +7,93 @@
 
 {% block content %}
 
-<h2>{{ neighborhood.name }}</h2>
-<p>{{ neighborhood.description }}</p>
+<div class="page-heading neighborhood-detail-heading">
+    <span class="section-eyebrow">EXPLORE BOSTON</span>
+    <h2>{{ neighborhood.name }}</h2>
+    <p>{{ neighborhood.description }}</p>
+</div>
 
-<h3>Explore venues in {{ neighborhood.name }}</h3>
+<div class="neighborhood-venue-heading">
+    <div>
+        <span class="section-eyebrow">THE LOCAL SCENE</span>
+        <h3>Where to go in {{ neighborhood.name }}</h3>
+    </div>
+    <span class="venue-count">
+        {{ neighborhood.venue_set.count }} spots
+    </span>
+</div>
 
-{% for venue in neighborhood.venue_set.all %}
+<div class="venue-grid neighborhood-venue-grid">
 
-    <strong>
-        <a href="{% url 'venue' venue.pk %}">{{ venue.name }}</a>
-    </strong>
+    {% for venue in neighborhood.venue_set.all %}
 
-    <p>{{ venue.address }}</p>
-    <p>Price: {{venue.price_range }}</p>
+        <div class="venue-card neighborhood-venue-card">
 
-    <hr>
+            <!-- Venue image -->
+            <a href="{% url 'venue' venue.pk %}" class="venue-image-link">
 
-{% empty %}
-    <p>No venues in this neighborhood yet.</p>
-{% endfor %}
+                {% if venue.image %}
+                    <img src="{{ venue.image.url }}"
+                         alt="{{ venue.name }}"
+                         class="venue-image">
+                {% else %}
+                    <div class="venue-image-placeholder neighborhood-placeholder">
+                        <span>✳</span>
+                        <p>YOUR NEXT NIGHT OUT</p>
+                    </div>
+                {% endif %}
 
-<p><a href="{% url 'neighborhoods' %}">Back to All Neighborhoods</a></p>
+                <span class="venue-image-overlay">EXPLORE SPOT ↗</span>
+            </a>
+
+            <div class="venue-card-content">
+
+                <div class="venue-card-top">
+                    <span class="neighborhood-label">
+                        {{ neighborhood.name }}
+                    </span>
+
+                    <span class="venue-price">
+                        {{ venue.price_range }}
+                    </span>
+                </div>
+
+                <h3>
+                    <a href="{% url 'venue' venue.pk %}">
+                        {{ venue.name }}
+                    </a>
+                </h3>
+
+                <p class="venue-address">
+                    <span>⌖</span> {{ venue.address }}
+                </p>
+
+                {% if venue.description %}
+                    <p class="venue-description">
+                        {{ venue.description|truncatewords:18 }}
+                    </p>
+                {% endif %}
+
+                <a href="{% url 'venue' venue.pk %}"
+                   class="venue-card-link">
+                    View venue <span>→</span>
+                </a>
+
+            </div>
+        </div>
+
+    {% empty %}
+
+        <div class="no-venues">
+            <h3>No venues here just yet!</h3>
+            <p>Check back soon as more spots are added.</p>
+        </div>
+
+    {% endfor %}
+
+</div>
+
+<p><a href="{% url 'neighborhoods' %}">← Back to All Neighborhoods</a></p>
 
 {% endblock %}
 

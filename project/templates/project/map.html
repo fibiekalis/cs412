@@ -1,0 +1,98 @@
+<!-- project/templates/project/map.html -->
+ <!-- File: map.html 
+      Author: Fibie Kalis (fibie@bu.edu) 12/04/2026 
+      HTML page to show the map with all the venues --> 
+
+      {% extends 'project/base.html' %}
+
+      {% block content %}
+
+        <div class="page-heading">
+            <h1>Find your next spot ✳</h1>
+            <p>Explore Boston nightlife and see where all the action is happening.</p>
+        </div>
+
+        <!-- Leaflet map styling -->
+        <link rel="stylesheet"
+            href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+        <!-- The map itself -->
+        <div id="venue-map"></div>
+
+        <!-- Store venue information for JavaScript -->
+        <div style="display: none;">
+
+            {% for venue in venues %}
+
+                <div class="venue-marker"
+                    data-latitude="{{ venue.latitude }}"
+                    data-longitude="{{ venue.longitude }}"
+                    data-name="{{ venue.name }}"
+                    data-neighborhood="{{ venue.neighborhood.name }}"
+                    data-url="{% url 'venue' venue.pk %}">
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- Leaflet JavaScript -->
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+        <script>
+
+            // Start the map centered on Boston
+            var map = L.map('venue-map').setView([42.35, -71.07], 12);
+
+            // Add the CARTO Voyager map tiles
+            L.tileLayer('https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_5nx9_1_a04c2348d958283cb1dcaaf5', {
+                attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+                maxZoom: 20
+            }).addTo(map);
+
+            // Store venue coordinates
+            var markerLocations = [];
+
+            // Get venue information from HTML
+            var venueMarkers = document.querySelectorAll('.venue-marker');
+
+            // Create a marker for each venue
+            venueMarkers.forEach(function(venue) {
+
+                var latitude = venue.dataset.latitude;
+                var longitude = venue.dataset.longitude;
+                var name = venue.dataset.name;
+                var neighborhood = venue.dataset.neighborhood;
+                var url = venue.dataset.url;
+
+                // Create a marker
+                var marker = L.marker([
+                    latitude,
+                    longitude
+                ]).addTo(map);
+
+                // Show information when the marker is clicked
+                marker.bindPopup(
+                    '<strong>' + name + '</strong><br>' +
+                    neighborhood + '<br>' +
+                    '<a href="' + url + '">View venue</a>'
+                );
+
+                // Save coordinates so the map can show all markers
+                markerLocations.push([
+                    latitude,
+                    longitude
+                ]);
+
+            });
+
+            // Adjust the map to show all venue markers
+            if (markerLocations.length > 0) {
+                map.fitBounds(markerLocations, {
+                    padding: [40, 40]
+                });
+            }
+
+        </script>
+
+        {% endblock %}
