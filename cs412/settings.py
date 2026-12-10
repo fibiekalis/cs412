@@ -151,9 +151,9 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media/')
 MEDIA_URL= "media/"
 
 import socket
-CS_DEPLOYMENT_HOSTNAME = 'cs-webapps.bu.edu'
+import socket
 
-if socket.gethostname() == CS_DEPLOYMENT_HOSTNAME:
+if socket.gethostname() == 'csa2.bu.edu':
     STATIC_URL = '/fibie/static/'
     MEDIA_URL = '/fibie/media/'
 
